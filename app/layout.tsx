@@ -1,12 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,23 +9,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Galtenberg Küche | Alpine Kulinarik",
-  description:
-    "Erleben Sie authentische alpine Küche im Herzen der Tiroler Berge. Regionale Zutaten, traditionelle Rezepte und moderne Interpretation.",
-  keywords: [
-    "Restaurant",
-    "Alpine Küche",
-    "Tirol",
-    "Galtenberg",
-    "Gourmet",
-    "Österreich",
-  ],
+  title: "Galtenberg | Mitarbeiter App",
+  description: "Die zentrale Plattform für das Galtenberg Team - Schichtplan, Rezepte und Kommunikation",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8b6f4e",
+  themeColor: "#0a0a0a",
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({
@@ -40,11 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="de"
-      className={`${playfair.variable} ${inter.variable} bg-background`}
-    >
-      <body className="min-h-screen antialiased">{children}</body>
+    <html lang="de" className={`${inter.variable} bg-background`}>
+      <body className="min-h-screen antialiased font-sans">{children}</body>
     </html>
   );
 }
